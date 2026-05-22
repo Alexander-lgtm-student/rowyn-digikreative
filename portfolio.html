@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — Rowyn DigiKreative</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .portfolio-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid rgba(111,66,193,.12);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      height: 100%;
+      transition: all .3s;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--lavender);
+    }
+    .portfolio-thumb {
+      background: linear-gradient(135deg, var(--plum), var(--violet));
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .portfolio-thumb .thumb-icon {
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .portfolio-thumb .thumb-label {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      color: white;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: 20px;
+      z-index: 2;
+    }
+    .portfolio-body { padding: 1.5rem; }
+    .portfolio-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+    .portfolio-tag {
+      background: var(--soft);
+      color: var(--plum);
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .25rem .65rem;
+      border-radius: 20px;
+      letter-spacing: .04em;
+    }
+    .portfolio-tag.gold {
+      background: #fdf3dc;
+      color: #8a6420;
+    }
+    .client-badge {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--blush);
+      border: 1px solid rgba(111,66,193,.12);
+      border-radius: 10px;
+      padding: .65rem .9rem;
+      margin-top: 1rem;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .client-badge:hover {
+      border-color: var(--lavender);
+      background: var(--soft);
+    }
+    .client-badge .cb-icon {
+      width: 34px; height: 34px;
+      background: #1877f2;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .client-badge .cb-text p { margin: 0; line-height: 1.3; }
+    .client-badge .cb-name { font-weight: 700; font-size: .85rem; color: var(--plum); }
+    .client-badge .cb-handle { font-size: .75rem; color: var(--muted); }
+    .results-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: #f0faf4;
+      border: 1px solid #b2dfcc;
+      color: #1a5c38;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .3rem .75rem;
+      border-radius: 20px;
+      margin: .2rem;
+    }
+
+    /* Filter tabs */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 2.5rem; }
+    .filter-tab {
+      background: var(--white);
+      border: 1.5px solid rgba(111,66,193,.2);
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: .45rem 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: white;
+    }
+
+    /* Sample deliverables mockup */
+    .deliverable-strip {
+      background: var(--blush);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .deliverable-strip h6 {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: .75rem;
+    }
+    .deliverable-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .82rem;
+      color: var(--muted);
+      padding: .3rem 0;
+      border-bottom: 1px solid rgba(111,66,193,.08);
+    }
+    .deliverable-item:last-child { border-bottom: none; }
+    .deliverable-item span:first-child { font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="section-label" style="color:var(--lavender);">Proof of Work</span>
+      <h2 class="mt-2 mb-2">Portfolio & Work Samples</h2>
+      <p style="max-width:520px;margin:0 auto;">A look at the kind of work I do for clients — from social media management to admin support and lead generation.</p>
+    </div>
+  </section>
+
+  <!-- ── INTRO NOTE ── -->
+  <section class="py-4 bg-white">
+    <div class="container">
+      <div class="d-flex align-items-start gap-3" style="max-width:680px;margin:0 auto;background:var(--blush);border-radius:12px;padding:1.25rem 1.5rem;border-left:4px solid var(--gold);">
+        <span style="font-size:1.4rem;">✦</span>
+        <p style="margin:0;font-size:.9rem;color:var(--muted);">The work samples below represent the types of deliverables and results clients can expect. Live client links are shared with permission. Additional samples are available on request — just <a href="contact.html" style="color:var(--violet);font-weight:600;">send me a message</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO GRID ── -->
+  <section class="py-5 bg-blush">
+    <div class="container py-3">
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterCards('all', this)">All Work</button>
+        <button class="filter-tab" onclick="filterCards('smm', this)">Social Media</button>
+        <button class="filter-tab" onclick="filterCards('va', this)">Virtual Assistance</button>
+        <button class="filter-tab" onclick="filterCards('lead', this)">Lead Generation</button>
+      </div>
+
+      <div class="row g-4" id="portfolioGrid">
+
+        <!-- ── CARD 1: Social Media — Dental Clinic ── -->
+        <div class="col-md-6 col-lg-4 portfolio-item" data-cat="smm">
+          <div class="portfolio-card">
+            <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1a3a5c,#2563a8);">
+              <span class="thumb-icon">🦷</span>
+              <span class="thumb-label">Live Client</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Social Media Mgmt</span>
+                <span class="portfolio-tag gold">✦ Live</span>
+              </div>
+              <h5 class="fw-bold" style="color:var(--plum);">Dental Clinic — Facebook Management</h5>
+              <p style="font-size:.88rem;color:var(--muted);">Managing the Facebook presence for a dental clinic — including post creation, patient engagement, and brand consistency across all content.</p>
+
+              <div class="d-flex flex-wrap mt-2">
+                <span class="results-chip">📅 Regular posting schedule</span>
+                <span class="results-chip">💬 Active engagement</span>
+                <span class="results-chip">🎨 On-brand visuals</span>
+              </div>
+
+              <a href="https://www.facebook.com/dentalert.dental.clinic" target="_blank" rel="noopener" class="client-badge">
+                <div class="cb-icon">f</div>
+                <div class="cb-text">
+                  <p class="cb-name">Dentalert Dental Clinic</p>
+                  <p class="cb-handle">facebook.com/dentalert.dental.clinic ↗</p>
+                </div>
+              </a>
+
+              <div class="deliverable-strip">
+                <h6>What I Handle</h6>
+                <div class="deliverable-item"><span>✍️</span> Caption writing & hashtag research</div>
+                <div class="deliverable-item"><span>🎨</span> Canva graphic design for posts</div>
+                <div class="deliverable-item"><span>📅</span> Content scheduling</div>
+                <div class="deliverable-item"><span>💬</span> Comment & message engagement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CARD 2: Content Calendar Sample ── -->
+        <div class="col-md-6 col-lg-4 portfolio-item" data-cat="smm">
+          <div class="portfolio-card">
+            <div class="portfolio-thumb" style="background:linear-gradient(135deg,#3b1f5e,#8c63ff);">
+              <span class="thumb-icon">📅</span>
+              <span class="thumb-label">Sample Work</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Content Strategy</span>
+                <span class="portfolio-tag">Social Media Mgmt</span>
+              </div>
+              <h5 class="fw-bold" style="color:var(--plum);">Monthly Content Calendar</h5>
+              <p style="font-size:.88rem;color:var(--muted);">A 30-day content calendar built for a lifestyle brand — with post themes, captions, hashtag sets, and optimal posting times mapped out in advance.</p>
+
+              <div class="d-flex flex-wrap mt-2">
+                <span class="results-chip">📆 30-day planned</span>
+                <span class="results-chip">🎯 Brand-aligned themes</span>
+                <span class="results-chip">⏰ Optimal timing</span>
+              </div>
+
+              <div class="deliverable-strip">
+                <h6>Deliverables Included</h6>
+                <div class="deliverable-item"><span>📋</span> Month-view content grid</div>
+                <div class="deliverable-item"><span>✍️</span> Pre-written captions per post</div>
+                <div class="deliverable-item"><span>#️⃣</span> Hashtag banks per niche</div>
+                <div class="deliverable-item"><span>🖼️</span> Canva visual briefs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CARD 3: VA Admin Support ── -->
+        <div class="col-md-6 col-lg-4 portfolio-item" data-cat="va">
+          <div class="portfolio-card">
+            <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1f3d2e,#2e7d52);">
+              <span class="thumb-icon">📧</span>
+              <span class="thumb-label">Sample Work</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Virtual Assistance</span>
+                <span class="portfolio-tag">Admin Support</span>
+              </div>
+              <h5 class="fw-bold" style="color:var(--plum);">Executive Inbox & Calendar System</h5>
+              <p style="font-size:.88rem;color:var(--muted);">Set up a complete email management system and calendar blocking strategy for a business consultant — reducing their daily admin time by several hours per week.</p>
+
+              <div class="d-flex flex-wrap mt-2">
+                <span class="results-chip">📬 Inbox zero system</span>
+                <span class="results-chip">🗓️ Time-blocked calendar</span>
+                <span class="results-chip">⚡ Faster response times</span>
+              </div>
+
+              <div class="deliverable-strip">
+                <h6>What Was Set Up</h6>
+                <div class="deliverable-item"><span>📂</span> Email folder + label system</div>
+                <div class="deliverable-item"><span>📝</span> Email templates for common replies</div>
+                <div class="deliverable-item"><span>🗓️</span> Weekly calendar blocking routine</div>
+                <div class="deliverable-item"><span>📊</span> Weekly admin summary report</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CARD 4: Lead Generation ── -->
+        <div class="col-md-6 col-lg-4 portfolio-item" data-cat="lead">
+          <div class="portfolio-card">
+            <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1a1025,#6f42c1);">
+              <span class="thumb-icon">🔗</span>
+              <span class="thumb-label">Sample Work</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Lead Generation</span>
+                <span class="portfolio-tag">LinkedIn Outreach</span>
+              </div>
+              <h5 class="fw-bold" style="color:var(--plum);">LinkedIn Outreach Campaign</h5>
+              <p style="font-size:.88rem;color:var(--muted);">Ran a targeted LinkedIn outreach campaign for a B2B service provider — identifying ideal prospects, crafting personalized messages, and managing follow-ups.</p>
+
+              <div class="d-flex flex-wrap mt-2">
+                <span class="results-chip">🎯 Targeted ICP list</span>
+                <span class="results-chip">💌 Personalized outreach</span>
+                <span class="results-chip">📈 Qualified replies</span>
+              </div>
+
+              <div class="deliverable-strip">
+                <h6>Campaign Components</h6>
+                <div class="deliverable-item"><span>🔍</span> ICP research & prospect list</div>
+                <div class="deliverable-item"><span>✉️</span> Connection + follow-up message scripts</div>
+                <div class="deliverable-item"><span>📋</span> CRM tracking sheet</div>
+                <div class="deliverable-item"><span>📊</span> Weekly outreach report</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CARD 5: Analytics Report Sample ── -->
+        <div class="col-md-6 col-lg-4 portfolio-item" data-cat="smm">
+          <div class="portfolio-card">
+            <div class="portfolio-thumb" style="background:linear-gradient(135deg,#5c1a3a,#c1427a);">
+              <span class="thumb-icon">📊</span>
+              <span class="thumb-label">Sample Work</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Analytics</span>
+                <span class="portfolio-tag">Social Media Mgmt</span>
+              </div>
+              <h5 class="fw-bold" style="color:var(--plum);">Monthly Performance Report</h5>
+              <p style="font-size:.88rem;color:var(--muted);">Every Growth and Premium client receives a monthly report covering reach, engagement, follower growth, and top-performing content with strategic recommendations.</p>
+
+              <div class="d-flex flex-wrap mt-2">
+                <span class="results-chip">📈 Growth tracked</span>
+                <span class="results-chip">💡 Actionable insights</span>
+                <span class="results-chip">🗂️ Clean format</span>
+              </div>
+
+              <div class="deliverable-strip">
+                <h6>Report Covers</h6>
+                <div class="deliverable-item"><span>👥</span> Follower growth month-over-month</div>
+                <div class="deliverable-item"><span>❤️</span> Reach, impressions & engagement rate</div>
+                <div class="deliverable-item"><span>🏆</span> Top 3 performing posts</div>
+                <div class="deliverable-item"><span>🎯</span> Next month's strategy notes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CARD 6: Document & File Management ── -->
+        <div class="col-md-6 col-lg-4 portfolio-item" data-cat="va">
+          <div class="portfolio-card">
+            <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1a3a2a,#3d8c5e);">
+              <span class="thumb-icon">🗂️</span>
+              <span class="thumb-label">Sample Work</span>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Virtual Assistance</span>
+                <span class="portfolio-tag">Operations</span>
+              </div>
+              <h5 class="fw-bold" style="color:var(--plum);">Business Operations Setup</h5>
+              <p style="font-size:.88rem;color:var(--muted);">Helped an online coach get their backend organized — from Google Drive structure to client onboarding documents and a weekly task management system.</p>
+
+              <div class="d-flex flex-wrap mt-2">
+                <span class="results-chip">📁 Organized Drive</span>
+                <span class="results-chip">📝 SOPs drafted</span>
+                <span class="results-chip">✅ Task system built</span>
+              </div>
+
+              <div class="deliverable-strip">
+                <h6>What Was Built</h6>
+                <div class="deliverable-item"><span>📁</span> Google Drive folder architecture</div>
+                <div class="deliverable-item"><span>📋</span> Client onboarding checklist & template</div>
+                <div class="deliverable-item"><span>✅</span> Weekly task tracker (Notion/Sheets)</div>
+                <div class="deliverable-item"><span>📄</span> 3 core SOP documents</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="py-5 bg-plum text-center">
+    <div class="container py-3">
+      <h2 class="fw-bold mb-3">Want to See More?</h2>
+      <p class="mb-4" style="color:rgba(255,255,255,.75);">Additional samples are available on request. Book a free call and I'll walk you through relevant work for your industry.</p>
+      <a href="order.html" class="btn-gold me-2">Book a Free Call ✦</a>
+      <a href="contact.html" class="btn btn-outline-light btn-lg mt-sm-0 mt-2">Request Samples</a>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="nav.js"></script>
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.portfolio-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
